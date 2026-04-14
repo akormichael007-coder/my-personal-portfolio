@@ -1,0 +1,846 @@
+/* ===================================== */
+/* DESIGN SYSTEM & CSS VARIABLES */
+/* ===================================== */
+/* 
+   Centralized design tokens for easy theme management
+   Modifying these variables will update the entire site consistently
+*/
+
+:root {
+    /* Primary Colors - Dark navy background for sophisticated tech look */
+    --primary: #0a192f;           /* Main background color */
+    --secondary: #233554;         /* Secondary elements, borders */
+    
+    /* Accent Color - Teal for highlights and interactive elements */
+    --accent: #64ffda;            /* Buttons, links, hover states */
+    
+    /* Text Colors - Hierarchical system for readability */
+    --text-primary: #ccd6f6;      /* Headings, primary text */
+    --text-secondary: #8892b0;    /* Body text, less emphasis */
+    --text-light: #a8b2d1;        /* Supporting text, metadata */
+    
+    /* Background Colors - Consistent dark theme */
+    --bg-primary: #0a192f;         /* Main background */
+    --bg-secondary: #112240;       /* Cards, sections */
+    --card-bg: #112240;            /* Project cards background */
+    
+    /* Navigation - Semi-transparent for glass effect */
+    --nav-bg: rgba(10, 25, 47, 0.95);  /* 95% opacity with blur */
+    
+    /* Borders and Dividers */
+    --border: #233554;             /* Card borders, separators */
+    
+    /* Effects and Animations */
+    --transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);  /* Smooth easing */
+    --shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);            /* Subtle shadows */
+}
+
+
+/* ===================================== */
+/* GLOBAL RESET & BASE STYLES */
+/* ===================================== */
+/* 
+   Removes default browser styling for consistency
+   Sets box-sizing to border-box for easier sizing
+*/
+
+* {
+    margin: 0;                     /* Remove default margins */
+    padding: 0;                    /* Remove default padding */
+    box-sizing: border-box;        /* Include padding in width calculations */
+}
+
+html {
+    scroll-behavior: smooth;       /* Enable smooth scrolling */
+}
+
+body {
+    font-family: 'Inter', sans-serif;     /* Primary font - clean and modern */
+    background-color: var(--bg-primary);   /* Dark navy background */
+    color: var(--text-secondary);          /* Secondary text color for body */
+    line-height: 1.6;                       /* Comfortable reading line height */
+    overflow-x: hidden;                      /* Prevent horizontal scroll */
+}
+
+
+/* ===================================== */
+/* TYPOGRAPHY STYLES */
+/* ===================================== */
+/* 
+   Headings use Space Grotesk for distinctive tech feel
+*/
+
+h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;  /* Modern display font */
+    font-weight: 600;                           /* Semi-bold for headings */
+    color: var(--text-primary);                  /* Light color for contrast */
+    line-height: 1.2;                            /* Tighter for headings */
+}
+
+/* Main heading - Responsive font size */
+h1 {
+    font-size: clamp(40px, 8vw, 72px);  /* Min 40px, preferred 8vw, max 72px */
+}
+
+/* Section headings - numbering removed */
+h2 {
+    font-size: clamp(28px, 5vw, 42px);  /* Responsive heading size */
+    margin-bottom: 40px;                  /* Space below heading */
+    position: relative;                    /* For pseudo-element positioning */
+}
+
+/* Decorative line after headings */
+h2::after {
+    content: '';
+    display: block;
+    width: 300px;                           /* Fixed width line */
+    height: 1px;                             /* Thin line */
+    background: var(--secondary);            /* Subtle border color */
+    margin-top: 10px;                        /* Space between heading and line */
+}
+
+
+/* ===================================== */
+/* CUSTOM SCROLLBAR */
+/* ===================================== */
+/* 
+   Webkit-only scrollbar styling
+   Matches site color scheme
+*/
+
+/* Scrollbar track (background) */
+::-webkit-scrollbar-track {
+    background: var(--primary);              /* Match site background */
+}
+
+/* Scrollbar thumb (the draggable part) */
+::-webkit-scrollbar {
+    width: 10px;                             /* Slightly wider than default */
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--secondary);            /* Secondary color for thumb */
+    border-radius: 5px;                       /* Rounded corners */
+}
+
+/* Thumb hover state */
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);                /* Teal on hover for feedback */
+}
+
+
+/* ===================================== */
+/* NAVIGATION STYLES */
+/* ===================================== */
+/* 
+   Fixed header with glass morphism effect
+   Changes appearance on scroll via JavaScript
+*/
+
+nav {
+    position: fixed;                         /* Stays at top while scrolling */
+    width: 100%;                             /* Full width */
+    background: var(--nav-bg);                /* Semi-transparent background */
+    backdrop-filter: blur(10px);               /* Glass morphism effect */
+    z-index: 1000;                            /* Above all other content */
+    padding: 20px 0;                          /* Vertical padding */
+    transition: var(--transition);             /* Smooth style changes */
+}
+
+/* Navigation style when scrolled (smaller padding) */
+nav.scrolled {
+    padding: 15px 0;                          /* Reduced padding */
+    box-shadow: var(--shadow);                  /* Add shadow for depth */
+}
+
+/* Navigation list container */
+nav ul {
+    list-style: none;                         /* Remove bullets */
+    display: flex;                             /* Horizontal layout */
+    justify-content: center;                   /* Center horizontally */
+    gap: 40px;                                 /* Space between items */
+    max-width: 1200px;                         /* Constrain width */
+    margin: 0 auto;                            /* Center container */
+    padding: 0 20px;                           /* Side padding */
+}
+
+/* Navigation links */
+nav a {
+    text-decoration: none;                     /* Remove underline */
+    color: var(--text-primary);                 /* Light text */
+    font-size: 14px;                            /* Small, uppercase style */
+    font-weight: 500;                           /* Medium weight */
+    letter-spacing: 1px;                         /* Spaced letters */
+    position: relative;                          /* For underline effect */
+    padding: 5px 0;                              /* Clickable area padding */
+    transition: var(--transition);               /* Smooth hover effects */
+}
+
+/* Animated underline effect - hidden by default */
+nav a::before {
+    content: '';
+    position: absolute;                          /* Position relative to link */
+    bottom: 0;                                    /* At bottom of link */
+    left: 0;                                      /* Start from left */
+    width: 0;                                      /* Initially hidden */
+    height: 2px;                                   /* Thin underline */
+    background: var(--accent);                     /* Teal color */
+    transition: var(--transition);                 /* Animate width change */
+}
+
+/* Hover states */
+nav a:hover {
+    color: var(--accent);                          /* Teal text on hover */
+}
+
+/* Expand underline on hover */
+nav a:hover::before {
+    width: 100%;                                   /* Full width underline */
+}
+
+
+/* ===================================== */
+/* HERO SECTION STYLES - WITH YOUR IMAGE */
+/* ===================================== */
+/* 
+   Full-screen introduction with your photo as background
+   Dark overlay ensures text remains readable
+   Image maintains aspect ratio and covers entire section
+*/
+
+.hero {
+    min-height: 100vh;                           /* At least full viewport height */
+    display: flex;                                /* Flexbox for centering */
+    align-items: center;                          /* Vertical centering */
+    position: relative;                            /* For pseudo-elements */
+    overflow: hidden;                              /* Hide overflowing elements */
+    
+    /* YOUR BACKGROUND IMAGE - Update the path to match your image location */
+    background-image: url('image/Steve.jpeg');  /* Path to your image */
+    
+    /* Background image settings for perfect display */
+    background-size: cover;                       /* Cover entire area without distortion */
+    background-position: center 35%;               /* Center image, adjust vertical position */
+    background-repeat: no-repeat;                  /* Don't repeat image */
+    background-attachment: fixed;                   /* Creates parallax effect (optional) */
+    
+    /* Ensure crisp rendering on all devices */
+    image-rendering: auto;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+}
+
+/* Dark overlay to ensure text readability */
+.hero::before {
+    content: '';
+    position: absolute;                            /* Cover entire section */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Semi-transparent dark overlay - adjust opacity as needed */
+    background: linear-gradient(135deg, 
+        rgba(10, 25, 47, 0.85) 0%,    /* Dark navy with 85% opacity */
+        rgba(17, 34, 64, 0.75) 100%   /* Slightly lighter at bottom */
+    );
+    z-index: 1;                                    /* Above image, below content */
+}
+
+/* Decorative pattern overlay (optional - can be removed if you prefer cleaner look) */
+.hero::after {
+    content: '';
+    position: absolute;                            /* Cover entire section */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* SVG pattern of circles for subtle texture */
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%2364ffda" stroke-width="0.5" opacity="0.1"/></svg>');
+    background-size: 50px 50px;                    /* Pattern size */
+    opacity: 0.2;                                   /* Very subtle */
+    pointer-events: none;                           /* Don't block interactions */
+    z-index: 2;                                     /* Above overlay */
+}
+
+/* Hero content container - positioned above overlays */
+.hero-content {
+    position: relative;                            /* Above overlays */
+    z-index: 3;                                    /* Highest z-index in hero */
+    max-width: 1200px;                             /* Constrain width */
+    margin: 0 auto;                                 /* Center horizontally */
+    padding: 0 20px;                                /* Side padding */
+    width: 100%;                                    /* Full width within constraints */
+    animation: fadeIn 1.5s ease;                    /* Fade in animation */
+}
+
+/* Main headline - with text shadow for better readability */
+.hero-content h1 {
+    margin-bottom: 20px;
+    animation: fadeInUp 1s ease;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);    /* Subtle shadow for readability */
+}
+
+/* Subtitle styling */
+.hero-content .subtitle {
+    font-size: clamp(16px, 4vw, 24px);             /* Responsive size */
+    color: var(--accent);                            /* Teal accent */
+    margin-bottom: 20px;                             /* Space below */
+    animation: fadeInUp 1s ease 0.1s both;          /* Fade in animation */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);    /* Subtle shadow */
+}
+
+/* Hero paragraph */
+.hero-content p {
+    font-size: 18px;                                 /* Base size */
+    max-width: 600px;                                /* Limit width for readability */
+    margin-bottom: 40px;                              /* Space below */
+    color: var(--text-light);                         /* Light text */
+    animation: fadeInUp 1s ease 0.2s both;           /* Delayed animation */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);     /* Subtle shadow */
+}
+
+/* Optional: Add a subtle overlay pattern that moves on scroll */
+@keyframes slowZoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.1);
+    }
+}
+
+/* If you want a subtle zoom effect on the background (optional) */
+.hero {
+    animation: slowZoom 20s infinite alternate ease-in-out;
+}
+
+
+/* ===================================== */
+/* SOCIAL LINKS STYLES */
+/* ===================================== */
+/* 
+   Circular icon buttons with hover effects
+*/
+
+.social-links {
+    display: flex;                                   /* Horizontal layout */
+    gap: 20px;                                        /* Space between icons */
+    animation: fadeInUp 1s ease 0.3s both;           /* Further delayed animation */
+}
+
+/* Social icon buttons */
+.social-links a {
+    display: inline-flex;                             /* Flex for centering */
+    align-items: center;                              /* Vertical center */
+    justify-content: center;                           /* Horizontal center */
+    width: 50px;                                       /* Fixed width */
+    height: 50px;                                      /* Fixed height */
+    border: 1px solid var(--accent);                   /* Teal border */
+    border-radius: 50%;                                /* Perfect circle */
+    color: var(--accent);                               /* Teal icon */
+    text-decoration: none;                              /* No underline */
+    transition: var(--transition);                      /* Smooth hover */
+    font-size: 20px;                                    /* Icon size */
+    background: rgba(0, 0, 0, 0.2);                    /* Slight dark background */
+    backdrop-filter: blur(5px);                         /* Glass effect */
+}
+
+/* Hover effect for social buttons */
+.social-links a:hover {
+    background: var(--accent);                          /* Teal background */
+    color: var(--primary);                               /* Dark icon */
+    transform: translateY(-5px);                         /* Float up effect */
+    border-color: transparent;                           /* Remove border on hover */
+}
+
+
+/* ===================================== */
+/* VIEW RESUME BUTTON STYLES */
+/* ===================================== */
+/* 
+   Professional view button matching the portfolio's aesthetic
+   Positioned below social links in hero section
+   Opens resume PDF in new tab
+*/
+
+.resume-button-container {
+    margin-top: 25px;
+    animation: fadeInUp 1s ease 0.4s both;
+}
+
+.resume-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    color: var(--accent);
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: var(--transition);
+    border: 1px solid var(--accent);
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.resume-btn:hover {
+    background: var(--accent);
+    color: var(--primary);
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.resume-btn i {
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+.resume-btn:hover i {
+    transform: translateX(2px);
+}
+
+
+/* ===================================== */
+/* CONTENT SECTION STYLES */
+/* ===================================== */
+/* 
+   Common styles for all content sections
+*/
+
+.container {
+    max-width: 1200px;                                 /* Content width constraint */
+    margin: 0 auto;                                     /* Center horizontally */
+    padding: 100px 20px;                                /* Vertical and horizontal padding */
+    position: relative;                                  /* For animations */
+}
+
+
+/* ===================================== */
+/* ABOUT SECTION STYLES */
+/* ===================================== */
+/* 
+   Card-style paragraphs with hover effects
+*/
+
+#about p {
+    font-size: 18px;                                     /* Readable size */
+    margin-bottom: 20px;                                  /* Space between paragraphs */
+    max-width: 800px;                                     /* Limit width */
+    background: var(--card-bg);                           /* Card background */
+    padding: 30px;                                         /* Internal spacing */
+    border-radius: 10px;                                   /* Rounded corners */
+    border: 1px solid var(--border);                       /* Subtle border */
+    transition: var(--transition);                         /* Smooth hover */
+}
+
+/* Hover effect for about cards */
+#about p:hover {
+    transform: translateY(-5px);                           /* Lift effect */
+    box-shadow: var(--shadow);                              /* Add shadow */
+    border-color: var(--accent);                            /* Teal border */
+}
+
+
+/* ===================================== */
+/* PROJECTS SECTION STYLES */
+/* ===================================== */
+/* 
+   Responsive grid of project cards
+   Cards have animated borders on hover
+*/
+
+.projects-grid {
+    display: grid;                                         /* CSS Grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  /* Responsive columns */
+    gap: 30px;                                              /* Space between cards */
+}
+
+/* Individual project card */
+.card {
+    background: var(--card-bg);                             /* Card background */
+    border: 1px solid var(--border);                        /* Subtle border */
+    border-radius: 10px;                                    /* Rounded corners */
+    padding: 30px;                                           /* Internal spacing */
+    transition: var(--transition);                           /* Smooth hover */
+    position: relative;                                      /* For pseudo-elements */
+    overflow: hidden;                                        /* Hide overflowing effects */
+}
+
+/* Animated gradient border effect */
+.card::before {
+    content: '';
+    position: absolute;                                     /* Position relative to card */
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;                                            /* Thin line at top */
+    background: linear-gradient(90deg, var(--accent), transparent);  /* Gradient fade */
+    transform: translateX(-100%);                           /* Start hidden left */
+    transition: var(--transition);                          /* Animate position */
+}
+
+/* Card hover effects */
+.card:hover {
+    transform: translateY(-10px);                           /* Lift up */
+    border-color: var(--accent);                             /* Teal border */
+    box-shadow: var(--shadow);                               /* Add depth */
+}
+
+/* Reveal gradient border on hover */
+.card:hover::before {
+    transform: translateX(0);                                /* Slide in from left */
+}
+
+/* Card headings */
+.card h3 {
+    font-size: 24px;                                         /* Prominent but not huge */
+    margin-bottom: 15px;                                      /* Space below */
+    color: var(--text-primary);                               /* Light text */
+}
+
+/* Card paragraphs */
+.card p {
+    margin-bottom: 20px;                                      /* Space below */
+    color: var(--text-light);                                 /* Slightly dimmed */
+}
+
+/* Project buttons */
+.card button {
+    background: transparent;                                  /* No background */
+    border: 1px solid var(--accent);                          /* Teal border */
+    color: var(--accent);                                      /* Teal text */
+    padding: 12px 24px;                                        /* Comfortable padding */
+    border-radius: 5px;                                        /* Slightly rounded */
+    font-size: 14px;                                           /* Small text */
+    font-weight: 500;                                          /* Medium weight */
+    cursor: pointer;                                           /* Hand cursor */
+    transition: var(--transition);                             /* Smooth hover */
+    position: relative;                                         /* For effects */
+    overflow: hidden;                                           /* Hide overflow */
+}
+
+/* Button hover effect */
+.card button:hover {
+    background: rgba(100, 255, 218, 0.1);                     /* Subtle teal background */
+    transform: translateY(-2px);                               /* Slight lift */
+}
+
+/* Case study expandable content - applies to both epaCase and voiceraCase */
+#epaCase, #voiceraCase {
+    margin-top: 20px;                                          /* Space above */
+    padding: 20px;                                              /* Internal spacing */
+    background: var(--primary);                                 /* Dark background */
+    border-radius: 5px;                                         /* Rounded corners */
+    border-left: 3px solid var(--accent);                      /* Teal accent border */
+    animation: slideDown 0.3s ease;                             /* Smooth appearance */
+}
+
+/* Hidden class for toggle functionality */
+.hidden {
+    display: none;                                             /* Hide element */
+}
+
+
+/* ===================================== */
+/* SKILLS SECTION STYLES */
+/* ===================================== */
+/* 
+   Responsive grid of skill tags
+   Gradient overlay on hover
+*/
+
+.skills-grid {
+    display: grid;                                             /* CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Responsive columns */
+    gap: 20px;                                                  /* Space between items */
+}
+
+/* Individual skill box */
+.skill-box {
+    background: var(--card-bg);                                 /* Card background */
+    border: 1px solid var(--border);                            /* Subtle border */
+    border-radius: 8px;                                         /* Rounded corners */
+    padding: 20px;                                               /* Internal spacing */
+    text-align: center;                                          /* Center text */
+    transition: var(--transition);                               /* Smooth hover */
+    cursor: default;                                             /* Default cursor */
+    position: relative;                                          /* For overlay */
+    overflow: hidden;                                            /* Hide overflow */
+}
+
+/* Gradient overlay - hidden by default */
+.skill-box::before {
+    content: '';
+    position: absolute;                                         /* Cover entire box */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--accent) 0%, transparent 100%);
+    opacity: 0;                                                  /* Initially hidden */
+    transition: var(--transition);                               /* Fade in on hover */
+}
+
+/* Skill box hover effects */
+.skill-box:hover {
+    transform: translateY(-5px);                                 /* Lift up */
+    border-color: var(--accent);                                 /* Teal border */
+}
+
+/* Reveal gradient overlay on hover */
+.skill-box:hover::before {
+    opacity: 0.1;                                                /* Subtle overlay */
+}
+
+
+/* ===================================== */
+/* WRITING SECTION STYLES */
+/* ===================================== */
+/* 
+   Centered content with card background
+*/
+
+#writing {
+    text-align: center;                                         /* Center text */
+    background: var(--card-bg);                                  /* Card background */
+    border-radius: 10px;                                         /* Rounded corners */
+    border: 1px solid var(--border);                             /* Subtle border */
+}
+
+/* Writing section paragraph */
+#writing p {
+    font-size: 20px;                                             /* Slightly larger */
+    max-width: 700px;                                            /* Limit width */
+    margin: 0 auto;                                              /* Center horizontally */
+    color: var(--text-light);                                    /* Light text */
+}
+
+
+/* ===================================== */
+/* CONTACT SECTION STYLES */
+/* ===================================== */
+/* 
+   Centered contact information
+   Animated underline on links
+*/
+
+#contact {
+    text-align: center;                                         /* Center all content */
+}
+
+/* Contact paragraph spacing */
+#contact p {
+    font-size: 18px;                                            /* Readable size */
+    margin-bottom: 15px;                                         /* Space between lines */
+}
+
+/* Contact links */
+#contact a {
+    color: var(--accent);                                        /* Teal links */
+    text-decoration: none;                                       /* No underline */
+    position: relative;                                          /* For underline effect */
+    padding-bottom: 2px;                                         /* Space for underline */
+}
+
+/* Animated underline effect */
+#contact a::after {
+    content: '';
+    position: absolute;                                         /* Position relative to link */
+    bottom: 0;                                                   /* At bottom */
+    left: 0;                                                     /* Start left */
+    width: 0;                                                    /* Initially hidden */
+    height: 1px;                                                 /* Thin line */
+    background: var(--accent);                                   /* Teal color */
+    transition: var(--transition);                               /* Animate width */
+}
+
+/* Expand underline on hover */
+#contact a:hover::after {
+    width: 100%;                                                 /* Full width */
+}
+
+
+/* ===================================== */
+/* FOOTER STYLES */
+/* ===================================== */
+/* 
+   Simple copyright footer
+*/
+
+footer {
+    text-align: center;                                         /* Center text */
+    padding: 40px;                                               /* Generous padding */
+    border-top: 1px solid var(--border);                        /* Top border */
+    color: var(--text-light);                                    /* Light text */
+}
+
+
+/* ===================================== */
+/* ANIMATION KEYFRAMES */
+/* ===================================== */
+/* 
+   Reusable animations for page elements
+*/
+
+/* Fade in from below */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;                                              /* Start invisible */
+        transform: translateY(30px);                             /* Start 30px down */
+    }
+    to {
+        opacity: 1;                                              /* End visible */
+        transform: translateY(0);                                /* End at normal */
+    }
+}
+
+/* Simple fade in */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Slide down from above */
+@keyframes slideDown {
+    from {
+        opacity: 0;                                              /* Start invisible */
+        transform: translateY(-20px);                            /* Start 20px up */
+    }
+    to {
+        opacity: 1;                                              /* End visible */
+        transform: translateY(0);                                /* End at normal */
+    }
+}
+
+/* Spinner animation for loading */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);                               /* Full rotation */
+    }
+}
+
+/* Slow zoom for hero background (optional) */
+@keyframes slowZoom {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.05);
+    }
+}
+
+
+/* ===================================== */
+/* LOADING ANIMATION STYLES */
+/* ===================================== */
+/* 
+   Full-screen loading overlay
+*/
+
+.loading {
+    position: fixed;                                            /* Cover entire viewport */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--primary);                                 /* Match site background */
+    z-index: 9999;                                              /* Above everything */
+    display: flex;                                              /* Center spinner */
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;                              /* Fade out */
+}
+
+/* Hidden state for loading overlay */
+.loading.hidden {
+    opacity: 0;                                                 /* Transparent */
+    pointer-events: none;                                        /* Can't click */
+}
+
+/* Spinner element */
+.loader {
+    width: 50px;                                                /* Fixed size */
+    height: 50px;
+    border: 3px solid var(--secondary);                         /* Gray border */
+    border-top-color: var(--accent);                            /* Teal top border */
+    border-radius: 50%;                                         /* Perfect circle */
+    animation: spin 1s infinite linear;                          /* Continuous spin */
+}
+
+
+/* ===================================== */
+/* RESPONSIVE DESIGN MEDIA QUERIES */
+/* ===================================== */
+/* 
+   Adjust layout for different screen sizes
+*/
+
+/* Tablet and smaller */
+@media (max-width: 768px) {
+    /* Navigation adjustments */
+    nav ul {
+        gap: 20px;                                              /* Smaller gap */
+        flex-wrap: wrap;                                        /* Allow wrapping */
+    }
+
+    /* Center social links */
+    .social-links {
+        justify-content: center;
+    }
+
+    /* Center resume button on mobile */
+    .resume-button-container {
+        text-align: center;
+    }
+
+    /* Single column projects */
+    .projects-grid {
+        grid-template-columns: 1fr;                             /* Full width cards */
+    }
+
+    /* Two column skills on tablet */
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);                 /* 2 columns */
+    }
+    
+    /* Remove background attachment fixed on mobile for performance */
+    .hero {
+        background-attachment: scroll;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    /* Single column skills */
+    .skills-grid {
+        grid-template-columns: 1fr;                             /* Full width */
+    }
+
+    /* Reduce section padding */
+    .container {
+        padding: 60px 20px;                                     /* Less vertical space */
+    }
+    
+    /* Adjust hero text size for mobile */
+    .hero-content h1 {
+        font-size: 36px;
+    }
+}
+
+/* High-resolution screens (Retina) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Optional: You can add a higher resolution image here if available */
+    .hero {
+        /* If you have a high-res version of your image, uncomment below */
+        /* background-image: url('Image/Stevewords@2x.jpeg'); */
+    }
+}
